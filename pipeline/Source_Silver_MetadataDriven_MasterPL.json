@@ -102,10 +102,8 @@
 							"typeProperties": {
 								"scripts": [
 									{
-										"type": {
-											"value": "insert into ctrl.audit_log (adf_run_id, table_id, stage, status, start_time)\nvalues (@{pipeline().parameters.adf_run_id},@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',SYSUTCDATETIME())",
-											"type": "Expression"
-										}
+										"type": "Query",
+										"text": "insert into ctrl.audit_log (adf_run_id, table_id, stage, status, start_time)\nvalues (@{pipeline().parameters.adf_run_id},@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',SYSUTCDATETIME())"
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
@@ -137,10 +135,8 @@
 							"typeProperties": {
 								"scripts": [
 									{
-										"type": {
-											"value": "update ctrl.audit_log set status = 'FAILED', end_time = SYSUTCDATETIME()\nwhere adf_run_id = @{pipeline().parameters.adf_run_id} and table_id = @{item().table_id}\n",
-											"type": "Expression"
-										}
+										"type": "Query",
+										"text": "update ctrl.audit_log set status = 'FAILED', end_time = SYSUTCDATETIME()\nwhere adf_run_id = @{pipeline().parameters.adf_run_id} and table_id = @{item().table_id}\n"
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
