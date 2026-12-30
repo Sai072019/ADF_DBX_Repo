@@ -224,10 +224,8 @@
 				"typeProperties": {
 					"scripts": [
 						{
-							"type": {
-								"value": "update ctrl.audit_log\nset status = 'SUCCESS', end_time = SYSUTCDATETIME(),\nrecords_written = @{activity('BronzeToSilver').output.runOutput}\nwhere adf_run_id = '@{pipeline().parameters.adf_run_id}' and table_id = @{pipeline().parameters.table_id}",
-								"type": "Expression"
-							}
+							"type": "Query",
+							"text": "update ctrl.audit_log\nset status = 'SUCCESS', end_time = SYSUTCDATETIME(),\nrecords_written = @{activity('BronzeToSilver').output.runOutput}\nwhere adf_run_id = '@{pipeline().parameters.adf_run_id}' and table_id = @{pipeline().parameters.table_id}"
 						}
 					],
 					"scriptBlockExecutionTimeout": "02:00:00"
