@@ -304,7 +304,7 @@
 							"typeProperties": {
 								"variableName": "watermark_value",
 								"value": {
-									"value": "@activity('ReadTableName').output.firstRow.watermark_value",
+									"value": "@activity('ReadWaterMark').output.firstRow.watermark_value",
 									"type": "Expression"
 								}
 							}
