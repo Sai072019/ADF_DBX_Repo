@@ -152,11 +152,11 @@
 		"parameters": {
 			"SourceSystem": {
 				"type": "string",
-				"defaultValue": "neon_postgres"
+				"defaultValue": "adls_csv"
 			},
 			"adf_run_id": {
 				"type": "string",
-				"defaultValue": "a4"
+				"defaultValue": "a12"
 			}
 		},
 		"variables": {
